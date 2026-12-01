@@ -1,5 +1,5 @@
 === Kitlet – Banners, Countdowns and Forms ===
-Contributors: kitlet
+Contributors: Kiskin Vladyslav
 Tags: banner, countdown, popup, email signup, faq
 Requires at least: 6.3
 Tested up to: 7.1
