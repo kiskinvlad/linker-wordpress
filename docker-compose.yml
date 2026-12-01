@@ -1,0 +1,49 @@
+# A throwaway WordPress for trying the plugin: `docker compose up -d`, then http://localhost:8088
+# (admin / admin after `scripts/setup-wp.sh`). `docker compose down -v` wipes it.
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports:
+      - '8088:80'
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      # The local Kitlet stack (linker-root scripts/dev.sh); KITLET_ORIGIN='' uses getkitlet.com.
+      KITLET_ORIGIN: ${KITLET_ORIGIN-http://localhost:4000}
+      KITLET_API_URL: ${KITLET_API_URL-http://localhost:3000/api/v1}
+      KITLET_EMBED_SRC: ${KITLET_EMBED_SRC-http://localhost:4300/kitlet.js}
+    volumes:
+      - wp:/var/www/html
+      - ./kitlet:/var/www/html/wp-content/plugins/kitlet
+      - ./dev/mu-plugins:/var/www/html/wp-content/mu-plugins
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    user: '33:33'
+    depends_on: [db, wordpress]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp:/var/www/html
+      - ./kitlet:/var/www/html/wp-content/plugins/kitlet
+
+volumes:
+  db:
+  wp:
