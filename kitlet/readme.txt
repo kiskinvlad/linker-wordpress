@@ -75,6 +75,7 @@ To your Kitlet account, where you see them on the Leads page. Kitlet can also em
 2. Pick a ready-made design in the Kitlet editor.
 3. Change the words and colours.
 4. See views and clicks in the dashboard.
+5. The countdown bar live on a WooCommerce shop.
 
 == Changelog ==
 
