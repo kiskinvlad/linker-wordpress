@@ -18,9 +18,11 @@ kitlet/                  the plugin, exactly as it ships to wordpress.org
   includes/              Kitlet_Keys (parsing, addresses), Kitlet_Embed (front end), Kitlet_Settings (admin)
   readme.txt             the wordpress.org listing, including the required "External services" section
   uninstall.php          deletes the saved keys
+.wordpress-org/          listing images for wordpress.org SVN assets/ (not in the zip)
 dev/mu-plugins/          test site only: points the plugin at the local Kitlet stack
 docker-compose.yml       a throwaway WordPress on http://localhost:8088
 scripts/setup-wp.sh      installs it and activates the plugin
+scripts/package.sh       builds the release zip
 ```
 
 ## Try it
@@ -63,9 +65,15 @@ On Git Bash for Windows, prefix the commands with `MSYS_NO_PATHCONV=1`.
    `kitlet/readme.txt`. Keep `Tested up to` at the current WordPress release, or the plugin drops
    out of search.
 2. Run the checks above.
-3. Zip the `kitlet/` folder (the zip's top folder must be `kitlet`) for the first submission at
-   https://wordpress.org/plugins/developers/add/. After approval, releases go through the SVN
-   repository wordpress.org assigns: `trunk/` gets the plugin, `tags/<version>/` a copy, and
-   `assets/` the banner, icon and screenshots for the listing.
+3. Commit, then `scripts/package.sh` builds `dist/kitlet-<version>.zip` from the committed
+   `kitlet/` folder. It refuses to run if the three version numbers differ or `kitlet/` has
+   uncommitted changes. The first submission goes to https://wordpress.org/plugins/developers/add/.
+4. After approval, releases go through the SVN repository wordpress.org assigns: `trunk/` gets
+   the plugin, `tags/<version>/` a copy, and `assets/` the files in `.wordpress-org/` (banner,
+   icon and screenshots, numbered to match the readme's Screenshots section).
+
+Before a release, also try the test site with a theme and plugins shops use, for example
+`wp theme install astra --activate` and `wp plugin install woocommerce autoptimize --activate`.
+Optimisation plugins that move or combine scripts are the usual way an embed breaks.
 
 Branches follow the hub: `develop` for integration, `main` for release.
